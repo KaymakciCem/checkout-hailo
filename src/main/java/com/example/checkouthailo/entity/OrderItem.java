@@ -34,7 +34,7 @@ public class OrderItem {
     
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "item_id", nullable = false)
-    private Item item;
+    private Product item;
     
     @NotNull(message = "Quantity cannot be null")
     @Positive(message = "Quantity must be positive")

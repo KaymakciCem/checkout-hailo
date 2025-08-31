@@ -1,7 +1,7 @@
 package com.example.checkouthailo.service;
 
 import com.example.checkouthailo.dto.CartItem;
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class PricingService {
      * Calculate pricing for a single cart item with offers applied
      */
     public CartItem calculateItemPricing(CartItem cartItem) {
-        Item item = inventoryService.getItemById(cartItem.getItemId())
+        Product item = inventoryService.getItemById(cartItem.getItemId())
                 .orElseThrow(() -> new RuntimeException("Item not found"));
 
         int quantity = cartItem.getQuantity();

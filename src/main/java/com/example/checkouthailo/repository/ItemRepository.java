@@ -1,15 +1,15 @@
 package com.example.checkouthailo.repository;
 
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
 @Repository
-public interface ItemRepository extends JpaRepository<Item, Long> {
+public interface ItemRepository extends JpaRepository<Product, Long> {
     
-    Optional<Item> findByName(String name);
+    Optional<Product> findByName(String name);
     
     boolean existsByName(String name);
 }

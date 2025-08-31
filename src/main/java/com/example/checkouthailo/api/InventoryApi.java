@@ -1,7 +1,7 @@
 package com.example.checkouthailo.api;
 
 import com.example.checkouthailo.dto.CreateItemRequest;
-import com.example.checkouthailo.dto.ItemDto;
+import com.example.checkouthailo.dto.ProductDto;
 import com.example.checkouthailo.dto.UpdateItemRequest;
 import com.example.checkouthailo.dto.UpdateOfferRequest;
 import com.example.checkouthailo.dto.UpdatePriceRequest;
@@ -28,9 +28,9 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Items retrieved successfully",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class)))
+                    content = @Content(schema = @Schema(implementation = ProductDto.class)))
     })
-    ResponseEntity<List<ItemDto>> getAllItems();
+    ResponseEntity<List<ProductDto>> getAllItems();
 
     @Operation(
             summary = "Get item by ID",
@@ -38,10 +38,10 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Item found",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "404", description = "Item not found")
     })
-    ResponseEntity<ItemDto> getItemById(@PathVariable Long id);
+    ResponseEntity<ProductDto> getItemById(@PathVariable Long id);
 
     @Operation(
             summary = "Get item by name",
@@ -49,10 +49,10 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Item found",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "404", description = "Item not found")
     })
-    ResponseEntity<ItemDto> getItemByName(@PathVariable String name);
+    ResponseEntity<ProductDto> getItemByName(@PathVariable String name);
 
     @Operation(
             summary = "Add new item",
@@ -60,10 +60,10 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Item added successfully",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "400", description = "Invalid item data")
     })
-    ResponseEntity<ItemDto> addItem(@Valid @RequestBody CreateItemRequest item);
+    ResponseEntity<ProductDto> addItem(@Valid @RequestBody CreateItemRequest item);
 
     @Operation(
             summary = "Update entire item",
@@ -71,11 +71,11 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Item updated successfully",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "404", description = "Item not found"),
             @ApiResponse(responseCode = "400", description = "Invalid item data")
     })
-    ResponseEntity<ItemDto> updateItem(
+    ResponseEntity<ProductDto> updateItem(
             @Parameter(description = "Item ID", required = true)
             @PathVariable Long id,
 
@@ -89,11 +89,11 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Price updated successfully",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "404", description = "Item not found"),
             @ApiResponse(responseCode = "400", description = "Invalid price format")
     })
-    ResponseEntity<ItemDto> updateItemPrice(
+    ResponseEntity<ProductDto> updateItemPrice(
             @Parameter(description = "Item ID", required = true)
             @PathVariable Long id,
 
@@ -107,11 +107,11 @@ public interface InventoryApi {
     )
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Offer updated successfully",
-                    content = @Content(schema = @Schema(implementation = ItemDto.class))),
+                    content = @Content(schema = @Schema(implementation = ProductDto.class))),
             @ApiResponse(responseCode = "404", description = "Item not found"),
             @ApiResponse(responseCode = "400", description = "Invalid offer data")
     })
-    ResponseEntity<ItemDto> updateItemOffer(
+    ResponseEntity<ProductDto> updateItemOffer(
             @Parameter(description = "Item ID", required = true)
             @PathVariable Long id,
 

@@ -2,7 +2,7 @@ package com.example.checkouthailo.service;
 
 import com.example.checkouthailo.dto.CartItem;
 import com.example.checkouthailo.dto.CartSummary;
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import com.example.checkouthailo.exception.InvalidQuantityException;
 import com.example.checkouthailo.exception.ItemNotFoundException;
 import lombok.RequiredArgsConstructor;
@@ -34,7 +34,7 @@ public class CartService {
             throw new InvalidQuantityException(quantity);
         }
 
-        Item item = inventoryService.getItemById(itemId)
+        Product item = inventoryService.getItemById(itemId)
                 .orElseThrow(() -> new ItemNotFoundException(itemId));
 
         // Generate cart ID if not provided

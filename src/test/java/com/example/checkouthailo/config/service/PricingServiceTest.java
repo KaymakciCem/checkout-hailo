@@ -1,7 +1,7 @@
 package com.example.checkouthailo.config.service;
 
 import com.example.checkouthailo.dto.CartItem;
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import com.example.checkouthailo.service.InventoryService;
 import com.example.checkouthailo.service.PricingService;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,13 +30,13 @@ class PricingServiceTest {
     @InjectMocks
     private PricingService pricingService;
 
-    private Item appleWithOffer;
-    private Item peachWithoutOffer;
+    private Product appleWithOffer;
+    private Product peachWithoutOffer;
 
     @BeforeEach
     void setUp() {
         // Apple: 0.50 each or 3 for 1.30
-        appleWithOffer = new Item();
+        appleWithOffer = new Product();
         appleWithOffer.setId(1L);
         appleWithOffer.setName("Apple");
         appleWithOffer.setUnitPrice(new BigDecimal("0.50"));
@@ -44,7 +44,7 @@ class PricingServiceTest {
         appleWithOffer.setOfferPrice(new BigDecimal("1.30"));
 
         // Peach: 0.60 each, no offer
-        peachWithoutOffer = new Item();
+        peachWithoutOffer = new Product();
         peachWithoutOffer.setId(2L);
         peachWithoutOffer.setName("Peach");
         peachWithoutOffer.setUnitPrice(new BigDecimal("0.60"));
@@ -107,8 +107,8 @@ class PricingServiceTest {
         // Then
         assertEquals(new BigDecimal("0.50"), result.getUnitPrice());
         assertEquals(new BigDecimal("2.50"), result.getRegularPrice()); // 5 * 0.50
-        assertEquals(new BigDecimal("1.80"), result.getTotalPrice()); // 1.30 + (2 * 0.50)
-        assertEquals(new BigDecimal("0.70"), result.getDiscountAmount()); // 2.50 - 1.80
+        assertEquals(new BigDecimal("2.30"), result.getTotalPrice()); // 1.30 + (2 * 0.50)
+        assertEquals(new BigDecimal("0.20"), result.getDiscountAmount()); // 2.50 - 2.30
         assertEquals("3 for 1.30", result.getAppliedOffer());
     }
 

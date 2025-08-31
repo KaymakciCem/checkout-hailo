@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Positive;
 import java.math.BigDecimal;
 
 @Schema(description = "Item information with pricing and offer details")
-public record ItemDto(
+public record ProductDto(
         @Schema(description = "Item ID", example = "1")
         Long id,
         
@@ -30,7 +30,7 @@ public record ItemDto(
         @Schema(description = "Whether item has a special offer")
         Boolean hasOffer
 ) {
-    public ItemDto {
+    public ProductDto {
         hasOffer = offerQuantity != null && offerPrice != null;
     }
 }

@@ -3,7 +3,7 @@ package com.example.checkouthailo.config.service;
 import com.example.checkouthailo.dto.CartItem;
 import com.example.checkouthailo.dto.CartSummary;
 import com.example.checkouthailo.dto.CheckoutResult;
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import com.example.checkouthailo.entity.Order;
 import com.example.checkouthailo.exception.EmptyCartException;
 import com.example.checkouthailo.exception.ItemNotFoundException;
@@ -49,7 +49,7 @@ class CheckoutServiceTest {
     private CheckoutService checkoutService;
 
     private String cartId;
-    private Item apple;
+    private Product apple;
     private CartItem appleCartItem;
     private CartSummary cartSummary;
 
@@ -57,7 +57,7 @@ class CheckoutServiceTest {
     void setUp() {
         cartId = "cart-123";
 
-        apple = new Item();
+        apple = new Product();
         apple.setId(1L);
         apple.setName("Apple");
         apple.setUnitPrice(new BigDecimal("0.50"));
@@ -160,7 +160,7 @@ class CheckoutServiceTest {
                 5 // 3 + 2 items
         );
 
-        Item peach = new Item();
+        Product peach = new Product();
         peach.setId(2L);
         peach.setName("Peach");
         peach.setUnitPrice(new BigDecimal("0.60"));

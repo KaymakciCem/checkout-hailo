@@ -2,11 +2,11 @@ package com.example.checkouthailo.controller;
 
 import com.example.checkouthailo.api.InventoryApi;
 import com.example.checkouthailo.dto.CreateItemRequest;
-import com.example.checkouthailo.dto.ItemDto;
+import com.example.checkouthailo.dto.ProductDto;
 import com.example.checkouthailo.dto.UpdateItemRequest;
 import com.example.checkouthailo.dto.UpdateOfferRequest;
 import com.example.checkouthailo.dto.UpdatePriceRequest;
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import com.example.checkouthailo.mapper.ItemMapper;
 import com.example.checkouthailo.service.InventoryService;
 import jakarta.validation.Valid;
@@ -35,78 +35,78 @@ public class InventoryController implements InventoryApi {
     private final ItemMapper itemMapper;
     
     @GetMapping
-    public ResponseEntity<List<ItemDto>> getAllItems() {
-        List<Item> items = inventoryService.getAllItems();
-        List<ItemDto> itemDtos = itemMapper.toDtoList(items);
-        return ResponseEntity.ok(itemDtos);
+    public ResponseEntity<List<ProductDto>> getAllItems() {
+        List<Product> items = inventoryService.getAllItems();
+        List<ProductDto> productDtos = itemMapper.toDtoList(items);
+        return ResponseEntity.ok(productDtos);
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<ItemDto> getItemById(@PathVariable Long id) {
-        Optional<Item> item = inventoryService.getItemById(id);
+    public ResponseEntity<ProductDto> getItemById(@PathVariable Long id) {
+        Optional<Product> item = inventoryService.getItemById(id);
         return item.map(itemMapper::toDto)
                   .map(ResponseEntity::ok)
                   .orElse(ResponseEntity.notFound().build());
     }
     
     @GetMapping("/name/{name}")
-    public ResponseEntity<ItemDto> getItemByName(@PathVariable String name) {
-        Optional<Item> item = inventoryService.getItemByName(name);
+    public ResponseEntity<ProductDto> getItemByName(@PathVariable String name) {
+        Optional<Product> item = inventoryService.getItemByName(name);
         return item.map(itemMapper::toDto)
                   .map(ResponseEntity::ok)
                   .orElse(ResponseEntity.notFound().build());
     }
     
     @PostMapping
-    public ResponseEntity<ItemDto> addItem(@Valid @RequestBody CreateItemRequest request) {
-        Item item = itemMapper.toEntity(request);
-        Item savedItem = inventoryService.saveItem(item);
-        ItemDto itemDto = itemMapper.toDto(savedItem);
-        return ResponseEntity.ok(itemDto);
+    public ResponseEntity<ProductDto> addItem(@Valid @RequestBody CreateItemRequest request) {
+        Product item = itemMapper.toEntity(request);
+        Product savedItem = inventoryService.saveItem(item);
+        ProductDto productDto = itemMapper.toDto(savedItem);
+        return ResponseEntity.ok(productDto);
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<ItemDto> updateItem(@PathVariable Long id, @Valid @RequestBody UpdateItemRequest request) {
-        Optional<Item> existingItem = inventoryService.getItemById(id);
+    public ResponseEntity<ProductDto> updateItem(@PathVariable Long id, @Valid @RequestBody UpdateItemRequest request) {
+        Optional<Product> existingItem = inventoryService.getItemById(id);
         if (existingItem.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
-        Item updatedItem = itemMapper.updateEntity(existingItem.get(), request);
-        Item savedItem = inventoryService.saveItem(updatedItem);
-        ItemDto itemDto = itemMapper.toDto(savedItem);
-        return ResponseEntity.ok(itemDto);
+        Product updatedItem = itemMapper.updateEntity(existingItem.get(), request);
+        Product savedItem = inventoryService.saveItem(updatedItem);
+        ProductDto productDto = itemMapper.toDto(savedItem);
+        return ResponseEntity.ok(productDto);
     }
 
     @PatchMapping("/{id}/price")
-    public ResponseEntity<ItemDto> updateItemPrice(@PathVariable Long id, @Valid @RequestBody UpdatePriceRequest request) {
-        Optional<Item> existingItem = inventoryService.getItemById(id);
+    public ResponseEntity<ProductDto> updateItemPrice(@PathVariable Long id, @Valid @RequestBody UpdatePriceRequest request) {
+        Optional<Product> existingItem = inventoryService.getItemById(id);
         if (existingItem.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
-        Item item = existingItem.get();
+        Product item = existingItem.get();
         item.setUnitPrice(request.unitPrice());
 
-        Item savedItem = inventoryService.saveItem(item);
-        ItemDto itemDto = itemMapper.toDto(savedItem);
-        return ResponseEntity.ok(itemDto);
+        Product savedItem = inventoryService.saveItem(item);
+        ProductDto productDto = itemMapper.toDto(savedItem);
+        return ResponseEntity.ok(productDto);
     }
 
     @PatchMapping("/{id}/offer")
-    public ResponseEntity<ItemDto> updateItemOffer(@PathVariable Long id, @Valid @RequestBody UpdateOfferRequest request) {
-        Optional<Item> existingItem = inventoryService.getItemById(id);
+    public ResponseEntity<ProductDto> updateItemOffer(@PathVariable Long id, @Valid @RequestBody UpdateOfferRequest request) {
+        Optional<Product> existingItem = inventoryService.getItemById(id);
         if (existingItem.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
-        Item item = existingItem.get();
+        Product item = existingItem.get();
         item.setOfferQuantity(request.offerQuantity());
         item.setOfferPrice(request.offerPrice());
 
-        Item savedItem = inventoryService.saveItem(item);
-        ItemDto itemDto = itemMapper.toDto(savedItem);
-        return ResponseEntity.ok(itemDto);
+        Product savedItem = inventoryService.saveItem(item);
+        ProductDto productDto = itemMapper.toDto(savedItem);
+        return ResponseEntity.ok(productDto);
     }
 
     @PostMapping("/reload-cache")

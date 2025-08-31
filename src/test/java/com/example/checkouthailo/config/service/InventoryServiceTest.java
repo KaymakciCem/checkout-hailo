@@ -1,6 +1,6 @@
 package com.example.checkouthailo.config.service;
 
-import com.example.checkouthailo.entity.Item;
+import com.example.checkouthailo.entity.Product;
 import com.example.checkouthailo.repository.ItemRepository;
 import com.example.checkouthailo.service.InventoryService;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,20 +42,20 @@ class InventoryServiceTest {
     @InjectMocks
     private InventoryService inventoryService;
 
-    private List<Item> testItems;
-    private Item apple;
-    private Item banana;
+    private List<Product> testItems;
+    private Product apple;
+    private Product banana;
 
     @BeforeEach
     void setUp() {
-        apple = new Item();
+        apple = new Product();
         apple.setId(1L);
         apple.setName("Apple");
         apple.setUnitPrice(new BigDecimal("0.50"));
         apple.setOfferQuantity(3);
         apple.setOfferPrice(new BigDecimal("1.30"));
 
-        banana = new Item();
+        banana = new Product();
         banana.setId(2L);
         banana.setName("Banana");
         banana.setUnitPrice(new BigDecimal("0.50"));
@@ -86,7 +86,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        List<Item> result = inventoryService.getAllItems();
+        List<Product> result = inventoryService.getAllItems();
 
         // Then
         assertEquals(testItems, result);
@@ -100,7 +100,7 @@ class InventoryServiceTest {
         when(itemRepository.findAll()).thenReturn(testItems);
 
         // When
-        List<Item> result = inventoryService.getAllItems();
+        List<Product> result = inventoryService.getAllItems();
 
         // Then
         assertEquals(testItems, result);
@@ -114,7 +114,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        Optional<Item> result = inventoryService.getItemById(1L);
+        Optional<Product> result = inventoryService.getItemById(1L);
 
         // Then
         assertTrue(result.isPresent());
@@ -127,7 +127,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        Optional<Item> result = inventoryService.getItemById(999L);
+        Optional<Product> result = inventoryService.getItemById(999L);
 
         // Then
         assertFalse(result.isPresent());
@@ -139,7 +139,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        Optional<Item> result = inventoryService.getItemByName("Apple");
+        Optional<Product> result = inventoryService.getItemByName("Apple");
 
         // Then
         assertTrue(result.isPresent());
@@ -152,7 +152,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        Optional<Item> result = inventoryService.getItemByName("APPLE");
+        Optional<Product> result = inventoryService.getItemByName("APPLE");
 
         // Then
         assertTrue(result.isPresent());
@@ -165,7 +165,7 @@ class InventoryServiceTest {
         when(valueOperations.get("inventory:all")).thenReturn(testItems);
 
         // When
-        Optional<Item> result = inventoryService.getItemByName("Orange");
+        Optional<Product> result = inventoryService.getItemByName("Orange");
 
         // Then
         assertFalse(result.isPresent());
@@ -174,11 +174,11 @@ class InventoryServiceTest {
     @Test
     void saveItem_NewItem_SavesAndReloadsCache() {
         // Given
-        Item newItem = new Item();
+        Product newItem = new Product();
         newItem.setName("Orange");
         newItem.setUnitPrice(new BigDecimal("0.70"));
 
-        Item savedItem = new Item();
+        Product savedItem = new Product();
         savedItem.setId(3L);
         savedItem.setName("Orange");
         savedItem.setUnitPrice(new BigDecimal("0.70"));
@@ -187,7 +187,7 @@ class InventoryServiceTest {
         when(itemRepository.findAll()).thenReturn(Arrays.asList(apple, banana, savedItem));
 
         // When
-        Item result = inventoryService.saveItem(newItem);
+        Product result = inventoryService.saveItem(newItem);
 
         // Then
         assertEquals(savedItem, result);
