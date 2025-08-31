@@ -1,5 +1,7 @@
 package com.example.checkouthailo.service;
 
+import com.example.checkouthailo.dto.CartItem;
+import com.example.checkouthailo.dto.CartSummary;
 import com.example.checkouthailo.entity.Item;
 import com.example.checkouthailo.exception.InvalidQuantityException;
 import com.example.checkouthailo.exception.ItemNotFoundException;

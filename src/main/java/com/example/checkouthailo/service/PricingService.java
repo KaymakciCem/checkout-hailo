@@ -1,5 +1,7 @@
 package com.example.checkouthailo.service;
 
+import com.example.checkouthailo.dto.CartItem;
+import com.example.checkouthailo.entity.Item;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

@@ -1,5 +1,13 @@
 package com.example.checkouthailo.service;
 
+import com.example.checkouthailo.dto.CartItem;
+import com.example.checkouthailo.dto.CartSummary;
+import com.example.checkouthailo.dto.CheckoutResult;
+import com.example.checkouthailo.entity.Order;
+import com.example.checkouthailo.entity.OrderItem;
+import com.example.checkouthailo.exception.EmptyCartException;
+import com.example.checkouthailo.exception.ItemNotFoundException;
+import com.example.checkouthailo.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
