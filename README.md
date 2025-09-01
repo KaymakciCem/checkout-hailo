@@ -55,14 +55,6 @@ first go to the terminal and open up the project directory. "~/checkout-hailo"
 
     ./gradlew bootRun
 
-### Explicitly building docker images
-- I used the jib plugin to build the docker image. You can find the jib plugin in the build.gradle file.
-- You can build the docker image by running the command below.
-
-
-    ./gradlew jibDockerBuild
-
-
 ### API DOCUMENTATION (Swagger)
 
 - After project runs you will be able to reach the url below where you can see the API doc.
