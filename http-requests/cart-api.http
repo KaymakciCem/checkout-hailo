@@ -1,0 +1,115 @@
+### Cart Management API Tests
+
+### Add item to cart (new cart)
+POST http://localhost:8080/api/cart/items
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "quantity": 2
+}
+
+###
+
+### Add item to existing cart
+POST http://localhost:8080/api/cart/items?cartId={{cartId}}
+Content-Type: application/json
+
+{
+  "itemId": 2,
+  "quantity": 3
+}
+
+###
+
+### Add more of the same item (should increment quantity)
+POST http://localhost:8080/api/cart/items?cartId={{cartId}}
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "quantity": 1
+}
+
+###
+
+### Add item with special offer quantity
+POST http://localhost:8080/api/cart/items?cartId={{cartId}}
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "quantity": 5
+}
+
+###
+
+### Add invalid item (should fail)
+POST http://localhost:8080/api/cart/items?cartId={{cartId}}
+Content-Type: application/json
+
+{
+  "itemId": 999,
+  "quantity": 1
+}
+
+###
+
+### Add item with invalid quantity (should fail)
+POST http://localhost:8080/api/cart/items?cartId={{cartId}}
+Content-Type: application/json
+
+{
+  "itemId": 1,
+  "quantity": 0
+}
+
+###
+
+### Get cart summary
+GET http://localhost:8080/api/cart/{{cartId}}
+Accept: application/json
+
+###
+
+### Get cart summary - Not Found
+GET http://localhost:8080/api/cart/non-existent-cart
+Accept: application/json
+
+###
+
+### Remove item from cart (partial quantity)
+DELETE http://localhost:8080/api/cart/{{cartId}}/items/1?quantity=1
+Accept: application/json
+
+###
+
+### Remove item from cart (all quantity)
+DELETE http://localhost:8080/api/cart/{{cartId}}/items/1?quantity=10
+Accept: application/json
+
+###
+
+### Remove item from cart (default quantity = 1)
+DELETE http://localhost:8080/api/cart/{{cartId}}/items/2
+Accept: application/json
+
+###
+
+### Clear entire cart
+DELETE http://localhost:8080/api/cart/{{cartId}}
+Accept: application/json
+
+###
+
+### Checkout cart
+POST http://localhost:8080/api/cart/{{cartId}}/checkout
+Accept: application/json
+
+###
+
+### Checkout empty cart (should fail)
+POST http://localhost:8080/api/cart/empty-cart/checkout
+Accept: application/json
+
+###

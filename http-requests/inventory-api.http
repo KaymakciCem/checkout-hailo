@@ -1,0 +1,112 @@
+### Inventory Management API Tests
+
+### Get all items
+GET http://localhost:8080/api/inventory
+Accept: application/json
+
+###
+
+### Get item by ID
+GET http://localhost:8080/api/inventory/1
+Accept: application/json
+
+###
+
+### Get item by ID - Not Found
+GET http://localhost:8080/api/inventory/999
+Accept: application/json
+
+###
+
+### Get item by name
+GET http://localhost:8080/api/inventory/name/Apple
+Accept: application/json
+
+###
+
+### Get item by name - Case insensitive
+GET http://localhost:8080/api/inventory/name/APPLE
+Accept: application/json
+
+###
+
+### Get item by name - Not Found
+GET http://localhost:8080/api/inventory/name/Orange
+Accept: application/json
+
+###
+
+### Add new item
+POST http://localhost:8080/api/inventory
+Content-Type: application/json
+
+{
+  "name": "Orange",
+  "unitPrice": 0.75,
+  "offerQuantity": 2,
+  "offerPrice": 1.40
+}
+
+###
+
+### Add new item - Invalid data (missing required fields)
+POST http://localhost:8080/api/inventory
+Content-Type: application/json
+
+{
+  "name": "",
+  "unitPrice": -0.50
+}
+
+###
+
+### Update entire item
+PUT http://localhost:8080/api/inventory/1
+Content-Type: application/json
+
+{
+  "name": "Apple",
+  "unitPrice": 0.55,
+  "offerQuantity": 4,
+  "offerPrice": 2.00
+}
+
+###
+
+### Update item price only
+PATCH http://localhost:8080/api/inventory/1/price
+Content-Type: application/json
+
+{
+  "unitPrice": 0.65
+}
+
+###
+
+### Update item offer only
+PATCH http://localhost:8080/api/inventory/1/offer
+Content-Type: application/json
+
+{
+  "offerQuantity": 4,
+  "offerPrice": 1.80
+}
+
+###
+
+### Remove item offer
+PATCH http://localhost:8080/api/inventory/1/offer
+Content-Type: application/json
+
+{
+  "offerQuantity": null,
+  "offerPrice": null
+}
+
+###
+
+### Reload inventory cache
+POST http://localhost:8080/api/inventory/reload-cache
+Accept: application/json
+
+###
