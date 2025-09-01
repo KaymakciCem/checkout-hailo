@@ -1,5 +1,5 @@
 -- Create inventory table and insert initial data
-CREATE TABLE IF NOT EXISTS items (
+CREATE TABLE IF NOT EXISTS products (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE,
     unit_price DECIMAL(10,2) NOT NULL,
@@ -25,11 +25,11 @@ CREATE TABLE IF NOT EXISTS order_items (
     unit_price DECIMAL(10,2) NOT NULL,
     total_price DECIMAL(10,2) NOT NULL,
     FOREIGN KEY (order_id) REFERENCES orders(id),
-    FOREIGN KEY (item_id) REFERENCES items(id)
+    FOREIGN KEY (item_id) REFERENCES products(id)
 );
 
 -- Insert initial inventory data
-INSERT INTO items (name, unit_price, offer_quantity, offer_price) VALUES
+INSERT INTO products (name, unit_price, offer_quantity, offer_price) VALUES
 ('Apple', 0.50, 3, 1.30),
 ('Banana', 0.50, 3, 1.30),
 ('Peach', 0.60, NULL, NULL),
